@@ -1,0 +1,38 @@
+.Navigation {
+    width: 490px;
+}
+
+.listLinks {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    list-style: none;
+}
+
+.linkNav {
+    text-decoration: none;
+    font-size: 17px;
+    color: var(--collor-white);
+    transition: 0.5s;
+    position: relative;
+
+    &.linkNav:hover {
+        color: var(--collor-pink);
+    }
+
+    &.linkNav::after {
+        content: '';
+        bottom: 0%;
+        left: 0%;
+        width: 0%;
+        height: 1px;
+        position: absolute;
+        background-color: var(--collor-pink);
+        transition: 0.7s ease;
+    }
+
+    &.linkNav:hover::after {
+        width: 100%;
+    }
+}

@@ -1,0 +1,35 @@
+import React from 'react'
+import styles from './Navigation.module.css'
+import Link from 'next/link'
+
+export default function Navigation() {
+  const dt_links = [
+    {
+      title: 'Inicio',
+      href: '/'
+    },
+    {
+      title: 'Sobre',
+      href: '/'
+    },
+    {
+      title: 'Consultoria',
+      href: '/'
+    },
+    {
+      title: 'Resultados',
+      href: '/'
+    },
+  ]
+
+  return (
+    <nav className={styles.Navigation}>
+      <ul className={styles.listLinks}>
+        {dt_links.map((link, index) => (
+          <li key={index}><Link href={link.href} className={styles.linkNav}>{link.title}</Link></li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+

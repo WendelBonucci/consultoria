@@ -1,0 +1,14 @@
+.containerLogo  {
+    width: 200px;
+    
+    .dimensionImage {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+.imageLogo {
+    cursor: pointer;
+}

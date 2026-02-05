@@ -1,0 +1,230 @@
+.sectionSideBar {
+    position: relative;
+}
+
+.Menu {
+    position: fixed;
+    top: 0.8rem;
+    right: 1.7rem;
+    z-index: 1001;
+    width: 1.7rem;
+    height: 1.7rem;
+    background: rgba(13, 13, 13, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(217, 4, 103, 0.3);
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.35rem;
+    transition: all 0.3s ease;
+}
+
+.Menu:hover {
+    background: rgba(13, 13, 13, 0.95);
+    border-color: var(--collor-pink);
+    transform: scale(1.05);
+}
+
+.Menu span {
+    width: 1rem;
+    height: 1px;
+    background: var(--collor-white);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.Menu.active span:nth-child(1) {
+    transform: translateY(0.55rem) rotate(45deg);
+}
+
+.Menu.active span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(20px);
+}
+
+.Menu.active span:nth-child(3) {
+    transform: translateY(-0.55rem) rotate(-45deg);
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(13, 13, 13, 0.7);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.overlayActive {
+    opacity: 1;
+    visibility: visible;
+}
+
+.containerSideBar {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: min(320px, 85vw);
+    height: 100vh;
+    background: linear-gradient(135deg, #0D0D0D 0%, #1a1a1a 100%);
+    border-left: 1px solid rgba(217, 4, 103, 0.2);
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+}
+
+.openBox {
+    right: 0;
+}
+
+.sidebarHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 1.5rem 1.5rem;
+    border-bottom: 1px solid rgba(217, 4, 103, 0.2);
+    position: relative;
+}
+
+.sidebarHeader::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 1.5rem;
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--collor-pink), var(--collor-blue));
+    border-radius: 2px;
+}
+
+.sidebarTitle {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--collor-white);
+    margin: 0;
+    background: linear-gradient(135deg, var(--collor-pink), var(--collor-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.contentNav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 0;
+    gap: 0.5rem;
+}
+
+.navLink {
+    position: relative;
+    padding: 1rem 1.5rem;
+    color: var(--collor-white);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.navLink::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--collor-pink), var(--collor-blue));
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+    border-radius: 0 2px 2px 0;
+}
+
+.navLink::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            rgba(217, 4, 103, 0.1) 0%,
+            transparent 100%);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+}
+
+.navLink:hover {
+    color: var(--collor-pink);
+    padding-left: 2rem;
+}
+
+.navLink:hover::before {
+    transform: scaleY(1);
+}
+
+.navLink:hover::after {
+    transform: translateX(0);
+}
+
+.sidebarFooter {
+    padding: 1.5rem;
+    border-top: 1px solid rgba(217, 4, 103, 0.2);
+    background: rgba(13, 13, 13, 0.5);
+}
+
+.sidebarFooter p {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--collor-white);
+}
+
+.sidebarFooter span {
+    font-size: 0.875rem;
+    color: var(--collor-gray);
+    display: block;
+}
+
+.containerSideBar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.containerSideBar::-webkit-scrollbar-track {
+    background: rgba(13, 13, 13, 0.5);
+}
+
+.containerSideBar::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--collor-pink), var(--collor-blue));
+    border-radius: 3px;
+}
+
+.containerSideBar::-webkit-scrollbar-thumb:hover {
+    background: var(--collor-pink);
+}
+
+@media (max-width: 768px) {
+    .Menu {
+        top: 1rem;
+        right: 1rem;
+    }
+
+    .containerSideBar {
+        width: 85vw;
+    }
+
+    .navLink {
+        font-size: 1rem;
+    }
+}

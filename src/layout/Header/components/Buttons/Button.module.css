@@ -1,0 +1,21 @@
+.containerBtn {
+    width: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.linkBtn{ 
+    padding: 7px;
+    background-color: var(--collor-white);
+    border-radius: 330px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: var(--collor-black);
+    transition: all 0.8s ease-in-out;
+
+    &.linkBtn:hover {
+        background-color: var(--collor-pink);
+        color: var(--collor-white);
+    }
+}

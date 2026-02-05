@@ -1,0 +1,26 @@
+.Header {
+    width: 100%;
+    height: 55px;
+    position: fixed;
+    top: 0%;
+    z-index: 990;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    background-color: var(--collor-black);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.contentHeader {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 10px 4%;
+}
+
+.contentNav {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    width: 100%;
+}
