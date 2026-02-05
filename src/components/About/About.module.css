@@ -1,0 +1,137 @@
+.About {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem;
+  background: var(--collor-black);
+  position: relative;
+  overflow: hidden;
+}
+
+.About::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    circle,
+    rgba(217, 4, 103, 0.08) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.contentAbout {
+  max-width: 1200px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 5rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.containerImage {
+  position: relative;
+  width: 100%;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.image:hover {
+  transform: translateY(-5px);
+}
+
+.containerDescription {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.titleAbout {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  color: var(--collor-white);
+  margin: 0 0 0.5rem;
+  position: relative;
+  display: inline-block;
+}
+
+.titleAbout::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: var(--collor-pink);
+  border-radius: 2px;
+}
+
+.descriptionAbout {
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.9;
+  color: var(--collor-gray);
+  margin: 0;
+  white-space: pre-line;
+}
+
+@media (max-width: 968px) {
+  .contentAbout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .containerImage {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .containerDescription {
+    text-align: center;
+  }
+
+  .titleAbout::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .About {
+    padding: 4rem 1.5rem;
+  }
+
+  .contentAbout {
+    gap: 2.5rem;
+  }
+
+  .containerImage {
+    max-width: 320px;
+  }
+
+  .containerDescription {
+    text-align: left;
+  }
+
+  .titleAbout::after {
+    left: 0;
+    transform: none;
+  }
+
+  .descriptionAbout {
+    font-size: 1rem;
+  }
+}

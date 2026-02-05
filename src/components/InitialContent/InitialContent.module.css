@@ -1,5 +1,3 @@
-/* InitialContent.module.css */
-
 .InitialContent {
     min-height: 100vh;
     display: flex;
@@ -14,40 +12,38 @@
         radial-gradient(circle at 40% 20%, rgba(217, 4, 103, 0.08) 0%, transparent 40%),
         radial-gradient(circle at 60% 90%, rgba(4, 157, 217, 0.08) 0%, transparent 40%),
         linear-gradient(135deg, #0D0D0D 0%, #1a1a1a 100%);
-}
 
-/* Efeito de textura adicional */
-.InitialContent::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image:
-        repeating-linear-gradient(0deg,
-            transparent,
-            transparent 2px,
-            rgba(242, 242, 242, 0.02) 2px,
-            rgba(242, 242, 242, 0.02) 4px);
-    pointer-events: none;
-    z-index: 1;
-}
+    &.InitialContent::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image:
+            repeating-linear-gradient(0deg,
+                transparent,
+                transparent 2px,
+                rgba(242, 242, 242, 0.02) 2px,
+                rgba(242, 242, 242, 0.02) 4px);
+        pointer-events: none;
+        z-index: 1;
+    }
 
-/* Brilho animado de fundo */
-.InitialContent::after {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle,
-            rgba(217, 4, 103, 0.05) 0%,
-            transparent 50%);
-    animation: rotateGlow 20s linear infinite;
-    pointer-events: none;
-    z-index: 0;
+    &.InitialContent::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle,
+                rgba(217, 4, 103, 0.05) 0%,
+                transparent 50%);
+        animation: rotateGlow 20s linear infinite;
+        pointer-events: none;
+        z-index: 0;
+    }
 }
 
 @keyframes rotateGlow {
@@ -71,27 +67,14 @@
     z-index: 2;
 }
 
-/* Container de Descrição */
 .containerDescription {
     display: flex;
     flex-direction: column;
     gap: 2rem;
-    animation: fadeInLeft 1s ease-out;
-}
-
-@keyframes fadeInLeft {
-    from {
-        opacity: 0;
-        transform: translateX(-30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
 }
 
 .titleInitial {
+    font-style: italic;
     font-size: clamp(2.5rem, 5vw, 4rem);
     font-weight: 800;
     color: var(--collor-white);
@@ -185,31 +168,17 @@
     transform: translateY(0);
 }
 
-/* Container de Imagem */
 .containerImage {
     display: flex;
     justify-content: center;
     align-items: center;
-    animation: fadeInRight 1s ease-out;
     position: relative;
-}
-
-@keyframes fadeInRight {
-    from {
-        opacity: 0;
-        transform: translateX(30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
 }
 
 .boxImage {
     position: relative;
-    width: 400px;
-    height: 400px;
+    width: 500px;
+    height: 500px;
     border-radius: 20px;
     overflow: hidden;
     box-shadow:
@@ -218,7 +187,6 @@
     transition: all 0.4s ease;
 }
 
-/* Borda animada */
 .boxImage::before {
     content: '';
     position: absolute;
@@ -275,7 +243,6 @@
     transform: scale(1.05);
 }
 
-/* Efeito de brilho na imagem */
 .boxImage::after {
     content: '';
     position: absolute;
@@ -301,7 +268,6 @@
     }
 }
 
-/* Responsividade */
 @media (max-width: 968px) {
     .divisionContent {
         grid-template-columns: 1fr;
