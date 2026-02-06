@@ -6,11 +6,11 @@ export default function Navigation() {
   const dt_links = [
     {
       title: 'Inicio',
-      href: '/'
+      href: '#home'
     },
     {
       title: 'Sobre',
-      href: '/'
+      href: '#about'
     },
     {
       title: 'Consultoria',

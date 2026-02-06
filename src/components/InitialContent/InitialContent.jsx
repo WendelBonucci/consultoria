@@ -35,7 +35,7 @@ export default function InitialContent() {
                         >
                             <h1 className={styles.titleInitial}>{text.title}</h1>
                             <p className={styles.descriptionInitial}>{text.text}</p>
-                            <Link href="about" className={styles.Link}>
+                            <Link href="#about" className={styles.Link}>
                                 {text.link}
                             </Link>
                         </div>

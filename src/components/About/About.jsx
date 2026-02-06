@@ -18,7 +18,7 @@ export default function About() {
         {
             title: 'Sobre Mim',
             description: `Olá, tudo bem? Me chamo Lareska Sampaio e atualmente sou treinadora. 
-            
+
             Ajudo você a alcançar os melhores resultados possíveis por meio de orientações de alimentação, treinos e organização de rotinas.
 
             Possuo um grupo exclusivo onde eu e minhas alunas mantemos contato diário e constante, garantindo acompanhamento próximo e suporte contínuo.    
@@ -28,7 +28,7 @@ export default function About() {
     ]
 
     return (
-        <section className={styles.About}>
+        <section className={styles.About} id='about'>
             <div className={styles.contentAbout}>
                 <div className={styles.containerImage}>
                     <Image

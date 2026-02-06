@@ -273,9 +273,16 @@
         grid-template-columns: 1fr;
         gap: 3rem;
         text-align: center;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .containerImage {
+        order: 1;
     }
 
     .containerDescription {
+        order: 2;
         align-items: center;
     }
 
@@ -294,7 +301,13 @@
     }
 }
 
+
 @media (max-width: 480px) {
+    .divisionContent {
+        display: flex;
+        flex-direction: column;
+    }
+
     .InitialContent {
         padding: 2rem 1rem;
     }

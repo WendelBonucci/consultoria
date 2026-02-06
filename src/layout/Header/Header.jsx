@@ -39,7 +39,7 @@ export default function Header() {
     }, []);
 
     return (
-        <header className={`${styles.Header} ${scrolled ? styles.scrollHeader : ''}`} role='banner'>
+        <header className={`${styles.Header} ${scrolled ? styles.scrollHeader : ''}`} role='banner' id='home'>
             <section className={styles.contentHeader}>
                 <Logo />
                 <nav className={styles.contentNav} aria-label='Navegação Principal'>

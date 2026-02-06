@@ -90,10 +90,6 @@ export default function SideBar() {
             </Link>
           ))}
         </nav>
-
-        <div className={styles.sidebarFooter}>
-          <p>Lare Sampaio</p>
-        </div>
       </aside>
     </section>
   )
