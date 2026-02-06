@@ -9,6 +9,27 @@
     }
 }
 
-.imageLogo {
-    cursor: pointer;
+.titleLogo {
+    font-size: 1.2rem;
+    text-decoration: none;
+    color: var(--collor-white);
+    font-style: italic;
+    position: relative;
+    margin: 0%;
+    transition: 0.5s ease-in-out;
+
+    &.titleLogo::before {
+        content: '';
+        position: absolute;
+        left: 0%;
+        bottom: 0%;
+        height: 3px;
+        width: 30px;
+        background: linear-gradient(90deg, var(--collor-pink), var(--collor-blue));
+        border-radius: 3px;
+    }
+
+    &.titleLogo:hover {
+        color: var(--collor-pink);
+    }
 }

@@ -43,7 +43,7 @@ export default function SideBar() {
     { name: 'Inicio', href: '#home' },
     { name: 'Sobre', href: '#about' },
     { name: 'Consultoria', href: '#consulting' },
-    { name: 'Resultados', href: '/resultado' },
+    { name: 'Resultados', href: '#results' },
     { name: 'Contato', href: '/contact' },
   ]
 

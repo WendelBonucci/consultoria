@@ -7,7 +7,7 @@ export default function Logo() {
     return (
         <section className={styles.containerLogo}>
             <div className={styles.dimensionImage}>
-                <Link href='/'>Lare Sampaio</Link>
+                <Link href='/' className={styles.titleLogo}>Team Lare</Link>
             </div>
         </section>
     )

@@ -25,7 +25,7 @@ export default function Consulting() {
             Não perca tempo! Viva a experiência de ter um acompanhamento profissional, com um atendimento humanizado, educado e totalmente dedicado a entender suas dores e transformar, dia após dia, o seu sonho de conquistar um corpo mais saudável e estético em realidade.
             
             Nossa consultoria foi criada para te ajudar com treinos personalizados, orientações alimentares e contato direto com um time focado, dedicado e preparado para te motivar e incentivar a evoluir todos os dias.`,
-            link: 'Entre em Contato'
+            link: 'Instagram Profissional'
         }
     ]
 
