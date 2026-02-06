@@ -13,12 +13,12 @@ export default function Navigation() {
       href: '#about'
     },
     {
-      title: 'Consultoria',
-      href: '#consulting'
-    },
-    {
       title: 'Resultados',
       href: '#results'
+    },
+    {
+      title: 'Consultoria',
+      href: '#consulting'
     },
   ]
 

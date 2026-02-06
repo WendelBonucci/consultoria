@@ -1,0 +1,344 @@
+/* Form.module.css */
+
+.FormContent {
+    width: 100%;
+    background-color: var(--collor-black);
+    padding: 80px 20px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.containerForm {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+/* Seção de Texto */
+.textForm {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.formTitle {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--collor-white);
+    margin: 0;
+    position: relative;
+    padding-bottom: 16px;
+}
+
+.formTitle::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--collor-pink), var(--collor-blue));
+    border-radius: 2px;
+}
+
+.formDescription {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--collor-gray);
+    margin: 0;
+}
+
+.contactInfo {
+    margin-top: 20px;
+}
+
+.infoItem {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: rgba(242, 242, 242, 0.05);
+    border-radius: 12px;
+    border: 1px solid rgba(217, 4, 103, 0.2);
+    transition: all 0.3s ease;
+}
+
+.infoItem:hover {
+    background: rgba(242, 242, 242, 0.08);
+    border-color: var(--collor-pink);
+    transform: translateX(5px);
+}
+
+.iconWrapper {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--collor-pink), var(--collor-blue));
+    border-radius: 10px;
+    color: var(--collor-white);
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.boxEmail {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.subtitleEmail {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--collor-white);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.descriptionEmail {
+    font-size: 1rem;
+    color: var(--collor-gray);
+    margin: 0;
+    word-break: break-all;
+}
+
+/* Card do Formulário */
+.CardForm {
+    background: rgba(242, 242, 242, 0.05);
+    border-radius: 16px;
+    padding: 40px;
+    border: 1px solid rgba(217, 4, 103, 0.2);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--collor-white);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.labelIcon {
+    color: var(--collor-pink);
+    font-size: 1.1rem;
+}
+
+.input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 1rem;
+    color: var(--collor-white);
+    background: rgba(242, 242, 242, 0.05);
+    border: 2px solid rgba(125, 130, 133, 0.3);
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.input::placeholder {
+    color: rgba(125, 130, 133, 0.6);
+}
+
+.input:focus {
+    border-color: var(--collor-pink);
+    background: rgba(242, 242, 242, 0.08);
+    box-shadow: 0 0 0 3px rgba(217, 4, 103, 0.1);
+}
+
+.input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.textarea {
+    resize: vertical;
+    min-height: 120px;
+    font-family: inherit;
+}
+
+/* Mensagens de Status */
+.statusMessage {
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-align: center;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.statusMessage.success {
+    background: rgba(4, 157, 217, 0.15);
+    color: var(--collor-blue);
+    border: 1px solid var(--collor-blue);
+}
+
+.statusMessage.error {
+    background: rgba(217, 4, 103, 0.15);
+    color: var(--collor-pink);
+    border: 1px solid var(--collor-pink);
+}
+
+/* Botão de Submit */
+.submitButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 32px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--collor-white);
+    background: linear-gradient(135deg, var(--collor-pink), var(--collor-blue));
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(217, 4, 103, 0.3);
+    margin-top: 8px;
+}
+
+.submitButton:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(217, 4, 103, 0.4);
+}
+
+.submitButton:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.submitButton:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.loadingIcon {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsividade */
+@media (max-width: 968px) {
+    .FormContent {
+        padding: 60px 20px;
+    }
+
+    .containerForm {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .formTitle {
+        font-size: 2rem;
+    }
+
+    .CardForm {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 640px) {
+    .FormContent {
+        padding: 40px 15px;
+    }
+
+    .formTitle {
+        font-size: 1.75rem;
+    }
+
+    .formDescription {
+        font-size: 0.95rem;
+    }
+
+    .CardForm {
+        padding: 24px;
+    }
+
+    .form {
+        gap: 20px;
+    }
+
+    .input {
+        padding: 12px 14px;
+        font-size: 0.95rem;
+    }
+
+    .submitButton {
+        padding: 14px 24px;
+        font-size: 0.95rem;
+    }
+
+    .infoItem {
+        padding: 16px;
+    }
+
+    .iconWrapper {
+        width: 42px;
+        height: 42px;
+        font-size: 1.1rem;
+    }
+
+    .descriptionEmail {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .formTitle {
+        font-size: 1.5rem;
+    }
+
+    .CardForm {
+        padding: 20px;
+    }
+
+    .label {
+        font-size: 0.85rem;
+    }
+}
