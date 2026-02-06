@@ -28,6 +28,7 @@
 }
 
 .formTitle {
+     margin-top: 40px;
     font-size: 2.5rem;
     font-weight: 700;
     color: var(--collor-white);
@@ -275,6 +276,7 @@
     }
 
     .formTitle {
+        margin-top: 40px;
         font-size: 2rem;
     }
 
@@ -289,6 +291,7 @@
     }
 
     .formTitle {
+         margin-top: 40px;
         font-size: 1.75rem;
     }
 
@@ -331,6 +334,7 @@
 
 @media (max-width: 480px) {
     .formTitle {
+         margin-top: 40px;
         font-size: 1.5rem;
     }
 
