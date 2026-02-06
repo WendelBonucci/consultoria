@@ -40,11 +40,9 @@ export default function SideBar() {
   }, [isOpen])
 
   const SideLinks = [
-    { name: 'Home', href: '/' },
+    { name: 'Inicio', href: '#home' },
     { name: 'Sobre', href: '#about' },
-    { name: 'Habilidades', href: '#skill' },
-    { name: 'Jornada', href: '#journey' },
-    { name: 'Projetos', href: '#project' },
+    { name: 'Consultoria', href: '#consulting' },
     { name: 'Contato', href: '/contact' }
   ]
 

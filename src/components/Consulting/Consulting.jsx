@@ -31,7 +31,7 @@ export default function Consulting() {
     ]
 
     return (
-        <section className={styles.Consulting}>
+        <section className={styles.Consulting} id='consulting'>
             <h1
                 className={styles.titleConsulting}
                 data-aos="fade-up"
@@ -44,7 +44,7 @@ export default function Consulting() {
                     data-aos-delay={100}>
                     <h1 className={styles.titleDescription}>{text.title}</h1>
                     <p className={styles.description}>{text.description}</p>
-                    <Link href=''>{text.link}</Link>
+                    <Link href='https://www.instagram.com/limasamp_/' target='_blank'>{text.link}</Link>
                 </div>
             ))}
         </section>

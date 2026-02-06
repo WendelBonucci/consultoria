@@ -3,19 +3,20 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 1rem;
 }
 
 .linkBtn{ 
     padding: 7px;
-    background-color: var(--collor-white);
+    background-color: var(--collor-pink);
     border-radius: 330px;
     font-size: 0.9rem;
     text-decoration: none;
-    color: var(--collor-black);
-    transition: all 0.8s ease-in-out;
+    color: var(--collor-white);
+    transition: all 0.5s ease-in-out;
 
     &.linkBtn:hover {
         background-color: var(--collor-pink);
-        color: var(--collor-white);
+        color: var(--collor-black);
     }
 }

@@ -7,8 +7,8 @@
     top: 0.8rem;
     right: 1.7rem;
     z-index: 1001;
-    width: 1.7rem;
-    height: 1.7rem;
+    width: 2rem;
+    height: 2rem;
     background: rgba(13, 13, 13, 0.8);
     backdrop-filter: blur(10px);
     border: 1px solid rgba(217, 4, 103, 0.3);

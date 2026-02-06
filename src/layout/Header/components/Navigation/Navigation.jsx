@@ -14,11 +14,7 @@ export default function Navigation() {
     },
     {
       title: 'Consultoria',
-      href: '/'
-    },
-    {
-      title: 'Resultados',
-      href: '/'
+      href: '#consulting'
     },
   ]
 
