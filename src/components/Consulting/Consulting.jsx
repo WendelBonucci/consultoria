@@ -8,7 +8,6 @@ import 'aos/dist/aos.css'
 
 
 export default function Consulting() {
-
     useEffect(() => {
         Aos.init({
             duration: 700,

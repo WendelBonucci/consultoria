@@ -17,11 +17,7 @@ export default function Footer() {
     }, [])
     return (
         <footer className={styles.Footer}>
-            <div
-                className={styles.contentFooter}
-                data-aos="fade-up"
-                data-aos-delay={80}
-            >
+            <div className={styles.contentFooter}>
                 <h1 className={styles.titleFooter}>© 2026 Lareska Sampaio. Todos os direitos reservados.</h1>
                 <h1 className={styles.titleFooter}>Site desenvolvido por <Link href='https://portfoliowendelldev.vercel.app/' target='_blank' className={styles.linkFooter}>Wendell Bonucci</Link></h1>
             </div>

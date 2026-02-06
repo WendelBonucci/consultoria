@@ -43,9 +43,9 @@ export default function SideBar() {
     { name: 'Inicio', href: '#home' },
     { name: 'Sobre', href: '#about' },
     { name: 'Consultoria', href: '#consulting' },
-    { name: 'Contato', href: '/contact' }
+    { name: 'Resultados', href: '/resultado' },
+    { name: 'Contato', href: '/contact' },
   ]
-
 
   return (
     <section className={styles.sectionSideBar}>

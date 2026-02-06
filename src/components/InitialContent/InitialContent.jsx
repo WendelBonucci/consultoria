@@ -24,7 +24,7 @@ export default function InitialContent() {
     ]
 
     return (
-        <section className={styles.InitialContent}>
+        <section className={styles.InitialContent} id='home'>
             <div className={styles.divisionContent}>
                 <div className={styles.containerDescription}>
                     {dt_description.map((text, index) => (

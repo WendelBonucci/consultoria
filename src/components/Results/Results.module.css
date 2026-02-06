@@ -1,0 +1,237 @@
+.Results {
+    width: 100%;
+    background-color: var(--collor-black);
+    padding: 80px 20px;
+    overflow: hidden;
+}
+
+.titleResults {
+    text-align: center;
+    margin: 40px 0px;
+    font-size: 2.5rem;
+    color: var(--collor-white);
+    font-weight: 700;
+    display: flex;
+    position: relative;
+}
+
+.titleResults::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--collor-pink), var(--collor-blue));
+    border-radius: 2px;
+}
+
+.contentResult {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.containerSlider {
+    width: 100%;
+    padding: 20px 0;
+}
+
+.Slider {
+    padding: 20px;
+}
+
+.divisionContent {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    width: 100%;
+}
+
+.contentLeft {
+    flex: 0 0 300px;
+    position: relative;
+}
+
+.imageSlide {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 10px 40px rgba(217, 4, 103, 0.2);
+    border: 2px solid var(--collor-pink);
+    transition: transform 0.3s ease;
+}
+
+.imageSlide:hover {
+    transform: scale(1.02);
+}
+
+.contentRight {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.titleSlide {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--collor-white);
+    margin: 0;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.titleSlide::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--collor-pink), var(--collor-blue));
+    border-radius: 2px;
+}
+
+.descriptionSlide {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--collor-gray);
+    margin: 0;
+    text-align: justify;
+}
+
+.linkSlide {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 32px;
+    background: linear-gradient(135deg, var(--collor-pink), var(--collor-blue));
+    color: var(--collor-white);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    width: fit-content;
+    box-shadow: 0 4px 15px rgba(217, 4, 103, 0.3);
+}
+
+.linkSlide:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(217, 4, 103, 0.4);
+}
+
+.linkSlide:active {
+    transform: translateY(0);
+}
+
+/* Customização do Swiper */
+:global(.swiper-pagination-bullet) {
+    background-color: var(--collor-gray);
+    opacity: 0.5;
+    width: 10px;
+    height: 10px;
+}
+
+:global(.swiper-pagination-bullet-active) {
+    background-color: var(--collor-pink);
+    opacity: 1;
+    width: 30px;
+    border-radius: 5px;
+}
+
+:global(.swiper-button-next),
+:global(.swiper-button-prev) {
+    color: var(--collor-pink);
+    width: 40px;
+    height: 40px;
+}
+
+:global(.swiper-button-next:after),
+:global(.swiper-button-prev:after) {
+    font-size: 24px;
+}
+
+/* Responsividade */
+@media (max-width: 968px) {
+    .Results {
+        padding: 60px 20px;
+    }
+
+    .divisionContent {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .contentLeft {
+        flex: 1;
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .contentRight {
+        width: 100%;
+    }
+
+    .titleSlide {
+        font-size: 1.75rem;
+    }
+
+    .descriptionSlide {
+        font-size: 0.95rem;
+        text-align: left;
+    }
+}
+
+@media (max-width: 640px) {
+    .Results {
+        padding: 40px 15px;
+    }
+
+    .Slider {
+        padding: 20px 5px;
+    }
+
+    .divisionContent {
+        gap: 30px;
+    }
+
+    .contentLeft {
+        max-width: 300px;
+    }
+
+    .titleSlide {
+        font-size: 1.5rem;
+    }
+
+    .descriptionSlide {
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    .linkSlide {
+        padding: 10px 24px;
+        font-size: 0.9rem;
+        width: 100%;
+    }
+
+    :global(.swiper-button-next),
+    :global(.swiper-button-prev) {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .contentLeft {
+        max-width: 250px;
+    }
+
+    .titleSlide {
+        font-size: 1.35rem;
+    }
+
+    .descriptionSlide {
+        font-size: 0.85rem;
+    }
+}

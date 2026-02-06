@@ -16,6 +16,10 @@ export default function Navigation() {
       title: 'Consultoria',
       href: '#consulting'
     },
+    {
+      title: 'Resultados',
+      href: '#results'
+    },
   ]
 
   return (
