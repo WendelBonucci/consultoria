@@ -6,19 +6,19 @@ export default function Navigation() {
   const dt_links = [
     {
       title: 'Inicio',
-      href: '#home'
+      href: '/#home'
     },
     {
       title: 'Sobre',
-      href: '#about'
+      href: '/#about'
     },
     {
       title: 'Resultados',
-      href: '#results'
+      href: '/#results'
     },
     {
       title: 'Consultoria',
-      href: '#consulting'
+      href: '/#consulting'
     },
   ]
 
