@@ -56,7 +56,7 @@ export default function SideBar() {
       title: 'Consultoria',
       href: '/#consulting'
     },
-    { name: 'Contato', href: '/contact' },
+    { title: 'Contato', href: '/contact' },
   ]
 
   return (
