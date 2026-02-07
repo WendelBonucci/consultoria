@@ -96,7 +96,7 @@ export default function SideBar() {
               className={styles.navLink}
               onClick={closeMenu}
             >
-              {link.name}
+              {link.title}
             </Link>
           ))}
         </nav>
