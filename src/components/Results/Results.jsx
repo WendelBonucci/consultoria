@@ -81,7 +81,7 @@ export default function Results() {
                                 >
                                     <h1 className={styles.titleSlide}>{item.title}</h1>
                                     <p className={styles.descriptionSlide}>{item.description}</p>
-                                    <Link href='' download='link' className={styles.linkSlide}>Baixar PDF</Link>
+                                    <a href='files/teamlare.pdf' download className={styles.linkSlide}>Baixar PDF</a>
                                 </div>
                             </div>
                         </SwiperSlide>
