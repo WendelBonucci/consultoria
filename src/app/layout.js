@@ -1,6 +1,7 @@
 import "./globals.css";
 import Header from "@/layout/Header/Header";
 import Footer from "@/layout/Footer/Footer";
+import Loading from "@/components/Loading/Loading";
 
 export const metadata = {
   metadataBase: new URL("https://consultoria-ls.vercel.app"),
@@ -11,5 +12,5 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  return <html lang="pt-BR"><body><a className="skip-link" href="#conteudo">Ir para o conteúdo</a><Header /><main id="conteudo">{children}</main><Footer /></body></html>;
+  return <html lang="pt-BR"><body><Loading /><a className="skip-link" href="#conteudo">Ir para o conteúdo</a><Header /><main id="conteudo">{children}</main><Footer /></body></html>;
 }

@@ -1,0 +1,11 @@
+.overlay,.route{display:grid;place-items:center;background:var(--bg);color:var(--white)}
+.overlay{position:fixed;inset:0;z-index:1200;pointer-events:none;animation:failSafe 2.2s linear forwards}
+.route{min-height:55vh;padding:40px 16px}
+.inner{display:grid;justify-items:center;gap:15px}
+.ring{width:48px;height:48px;border:2px solid #ffffff20;border-top-color:var(--pink);border-right-color:var(--pink);border-radius:50%;animation:spin .8s linear infinite}
+.brand{font-size:1.8rem;font-weight:800;letter-spacing:-.07em;line-height:1.2}
+.brand span{color:var(--pink)}
+.caption{font-size:.78rem;letter-spacing:.12em;color:var(--muted)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes failSafe{0%,90%{visibility:visible;opacity:1}100%{visibility:hidden;opacity:0}}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}}
