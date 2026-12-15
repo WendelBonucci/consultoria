@@ -1,26 +1,6 @@
-"use client"
-import { useEffect } from 'react'
-import styles from './Footer.module.css'
-import Link from 'next/link'
-import Aos from 'aos'
-import 'aos/dist/aos.css'
+import Link from "next/link";
+import s from "@/app/site.module.css";
 
 export default function Footer() {
-    useEffect(() => {
-        Aos.init({
-            duration: 700,
-            easing: 'ease-in-out',
-            once: true,
-        })
-
-        Aos.refresh()
-    }, [])
-    return (
-        <footer className={styles.Footer}>
-            <div className={styles.contentFooter}>
-                <h1 className={styles.titleFooter}>© 2026 Lareska Sampaio. Todos os direitos reservados.</h1>
-                <h1 className={styles.titleFooter}>Site desenvolvido por <Link href='https://portfoliowendelldev.vercel.app/' target='_blank' className={styles.linkFooter}>Wendell Bonucci</Link></h1>
-            </div>
-        </footer>
-    )
+  return <footer className={s.footer}><div className={s.wrap + " " + s.footerInner}><span>© 2026 Team Lare · Lareska Sampaio</span><Link href="/privacidade">Política de privacidade</Link><Link href="https://www.instagram.com/limasamp_/" target="_blank" rel="noopener noreferrer">Instagram</Link><span>Desenvolvido por <Link href="https://portfoliowendelldev.vercel.app/" target="_blank" rel="noopener noreferrer">Wendell Bonucci</Link></span></div></footer>;
 }

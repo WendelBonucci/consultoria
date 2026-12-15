@@ -1,57 +1,11 @@
-"use client"
-import { useState, useEffect } from 'react'
-import styles from './Header.module.css'
-import Logo from './components/Logo/Logo';
-import Navigation from './components/Navigation/Navigation';
-import Button from './components/Buttons/Button';
-import SideBar from './components/SideBar/SideBar';
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+import { FiMenu, FiX } from "react-icons/fi";
+import s from "@/app/site.module.css";
 
+const links = [["Início","/#home"],["Sobre","/#about"],["Resultados","/#results"],["Consultoria","/#consulting"]];
 export default function Header() {
-    const [scrolled, setScrolled] = useState(false);
-    const [isMobile, setIsMobile] = useState(false);
-
-    useEffect(() => {
-        setIsMobile(window.innerWidth < 748);
-    }, []);
-
-    useEffect(() => {
-        let scrollTimeout;
-
-        const handScroll = () => {
-            if (scrollTimeout) clearTimeout(scrollTimeout);
-            scrollTimeout = setTimeout(() => {
-                setScrolled(window.scrollY > 20);
-            }, 10);
-        };
-
-        const handleResize = () => {
-            setIsMobile(window.innerWidth < 748);
-        };
-
-        window.addEventListener("scroll", handScroll, { passive: true });
-        window.addEventListener("resize", handleResize);
-
-        return () => {
-            if (scrollTimeout) clearTimeout(scrollTimeout);
-            window.removeEventListener("scroll", handScroll);
-            window.removeEventListener("resize", handleResize);
-        };
-    }, []);
-
-    return (
-        <header className={`${styles.Header} ${scrolled ? styles.scrollHeader : ''}`} role='banner'>
-            <section className={styles.contentHeader}>
-                <Logo />
-                <nav className={styles.contentNav} aria-label='Navegação Principal'>
-                    {!isMobile && (
-                        <>
-                            < Navigation />
-                            <Button />
-                        </>
-                    )}
-                </nav>
-                {isMobile && <SideBar />}
-            </section>
-        </header>
-    )
+  const [open,setOpen] = useState(false);
+  return <header className={s.header}><div className={s.wrap + " " + s.headerInner} onKeyDown={e=>{if(e.key==="Escape")setOpen(false)}}><Link className={s.brand} href="/" onClick={()=>setOpen(false)}>TEAM<span>LARE.</span></Link><button type="button" className={s.menu} aria-label={open?"Fechar menu":"Abrir menu"} aria-expanded={open} aria-controls="nav-principal" onClick={()=>setOpen(v=>!v)}>{open?<FiX aria-hidden="true" />:<FiMenu aria-hidden="true" />}</button><nav id="nav-principal" aria-label="Navegação principal" className={s.nav+(open?" "+s.open:"")}>{links.map(([name,href])=><Link key={href} href={href} onClick={()=>setOpen(false)}>{name}</Link>)}<Link className={s.btn} href="/contact" onClick={()=>setOpen(false)}>Contato</Link></nav></div></header>;
 }

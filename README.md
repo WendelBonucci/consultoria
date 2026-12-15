@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Team Lare — Consultoria Online
 
-## Getting Started
+Site institucional de consultoria, construído com Next.js App Router, React, CSS Modules, Swiper e EmailJS.
 
-First, run the development server:
+## Desenvolvimento
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Páginas: home, /contact e /privacidade. O sitemap e robots são gerados pelo App Router.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Formulário
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+O envio continua usando a configuração pública existente do EmailJS. Para substituí-la, configure NEXT_PUBLIC_EMAILJS_SERVICE_ID, NEXT_PUBLIC_EMAILJS_TEMPLATE_ID e NEXT_PUBLIC_EMAILJS_PUBLIC_KEY na hospedagem. São identificadores públicos, não segredos. Nunca exponha chaves privadas em NEXT_PUBLIC_*.
 
-## Learn More
+A validação, o honeypot, o bloqueio de navegadores headless e o intervalo entre envios no SDK são proteções do cliente, não substituem proteção no servidor. Configure a lista de origens autorizadas no EmailJS, verifique o suporte a CAPTCHA e as cotas do serviço. Para proteção forte, migre o envio para rota de servidor com CAPTCHA validado no servidor e limitação distribuída, e desabilite o envio público anterior.
 
-To learn more about Next.js, take a look at the following resources:
+Antes de publicar: confirme as autorizações das imagens e relatos dos alunos, o escopo dos serviços profissionais, a política de privacidade e os dados do PDF. Teste o formulário com autorização da responsável, links, navegação por teclado e dispositivos móveis. Execute npm audit e atualize dependências afetadas com o lockfile regenerado.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Produção: https://consultoria-ls.vercel.app

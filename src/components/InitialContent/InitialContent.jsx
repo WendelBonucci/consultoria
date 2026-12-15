@@ -1,63 +1,11 @@
-"use client"
-import { useEffect } from 'react'
-import Aos from 'aos'
-import 'aos/dist/aos.css'
-import styles from './InitialContent.module.css'
-import Image from 'next/image'
-import Link from 'next/link'
+import Image from "next/image";
+import Link from "next/link";
+import s from "@/app/site.module.css";
+import { FiArrowUpRight } from "react-icons/fi";
 
 export default function InitialContent() {
-    useEffect(() => {
-        Aos.init({
-            duration: 700,
-            easing: 'ease-in-out',
-            once: true,
-        })
-    }, [])
-
-    const dt_description = [
-        {
-            title: 'Lareska Sampaio',
-            text: 'Consultoria online simples e eficiente, com acompanhamento de qualidade e foco nos melhores resultados para meus alunos.',
-            link: 'Saiba mais'
-        }
-    ]
-
-    return (
-        <section className={styles.InitialContent} id='home'>
-            <div className={styles.divisionContent}>
-                <div className={styles.containerDescription}>
-                    {dt_description.map((text, index) => (
-                        <div
-                            key={index}
-                            data-aos="fade-right"
-                            data-aos-delay={100}
-                        >
-                            <h1 className={styles.titleInitial}>{text.title}</h1>
-                            <p className={styles.descriptionInitial}>{text.text}</p>
-                            <Link href="#about" className={styles.Link}>
-                                {text.link}
-                            </Link>
-                        </div>
-                    ))}
-                </div>
-
-                <div className={styles.containerImage}>
-                    <div
-                        className={styles.boxImage}
-                        data-aos="fade-left"
-                        data-aos-delay={100}
-                    >
-                        <Image
-                            width={400}
-                            height={400}
-                            priority
-                            src="/lare.jpeg"
-                            alt="Foto de Lareska Sampaio"
-                        />
-                    </div>
-                </div>
-            </div>
-        </section>
-    )
+  return <section className={s.hero} id="home"><div className={s.wrap + " " + s.heroGrid}>
+    <div><p className={s.eyebrow}>Team Lare • Consultoria online</p><h1>Construa sua <span className={s.accent}>melhor versão.</span></h1><p className={s.lead}>Acompanhamento próximo, organização da rotina e foco na sua evolução. Conheça a consultoria de Lareska Sampaio e encontre o seu próximo passo.</p><div className={s.actions}><Link className={s.btn} href="/contact">Quero conhecer a consultoria <FiArrowUpRight aria-hidden="true" /></Link><Link className={s.secondary} href="#results">Ver resultados</Link></div><div className={s.tags}><span>Acompanhamento online</span><span>Suporte próximo</span></div></div>
+    <div className={s.heroPhoto}><Image src="/lare.jpeg" alt="Lareska Sampaio" width={600} height={690} sizes="(max-width: 720px) 100vw, 45vw" priority /><div className={s.photoLabel}>Lareska Sampaio<small>Team Lare</small></div></div>
+  </div></section>;
 }

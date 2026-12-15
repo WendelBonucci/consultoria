@@ -1,93 +1,20 @@
-"use client"
-import { useEffect } from 'react'
-import styles from './Results.module.css'
-import Image from 'next/image'
-import Link from 'next/link'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { Navigation, Pagination, Autoplay } from 'swiper/modules'
-import 'swiper/css'
-import 'swiper/css/navigation'
-import 'swiper/css/pagination'
+"use client";
+import { useState } from "react";
+import Image from "next/image";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { A11y } from "swiper/modules";
+import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
+import "swiper/css";
+import s from "@/app/site.module.css";
 
-import Aos from 'aos'
-import 'aos/dist/aos.css'
+const results = [
+  { name: "Ana Carla", image: "/carla.jpeg", time: "4 meses", text: "Evolução na definição muscular, mobilidade e consciência corporal." },
+  { name: "Weverton", image: "/weverton.jpeg", time: "3 meses", text: "Evolução na composição corporal e maior consciência corporal." },
+  { name: "Welisson", image: "/welisson.jpeg", time: "1 mês", text: "Evolução na definição e na consciência corporal durante o acompanhamento." },
+];
 
 export default function Results() {
-    useEffect(() => {
-        Aos.init({
-            duration: 700,
-            easing: 'ease-in-out',
-            once: true,
-        })
-
-        Aos.refresh()
-    }, [])
-
-    const dt_result = [
-        {
-            id: 1,
-            image: '/carla.jpeg',
-            title: 'Ana Carla',
-            description: 'A aluna Ana Carla, em um projeto de 4 meses, conquistou um resultado surpreendente: redução significativa de gordura corporal, maior definição muscular e, além da estética, desenvolveu consciência corporal, aumento de mobilidade e aprendizado sólido sobre treinamento.',
-            alt: 'clr-slid-1'
-        },
-        {
-            id: 2,
-            image: '/weverton.jpeg',
-            title: 'Weverson',
-            description: 'O aluno Weverton iniciou o projeto apresentando um alto percentual de gordura, especialmente na região abdominal. Após uma análise detalhada da sua alimentação, estruturamos um treino e uma dieta totalmente personalizados. Em apenas 3 meses, alcançamos um resultado expressivo, com perda significativa de gordura, aumento de definição muscular e desenvolvimento de consciência corporal.',
-            alt: 'wvt-slid-2'
-        },
-        {
-            id: 3,
-            image: '/welisson.jpeg',
-            title: 'Welisson',
-            description: 'Welisson entrou em contato solicitando minha ajuda e, logo no início, realizamos uma análise completa para identificar os principais pontos que precisavam ser melhorados. Em apenas 1 mês de acompanhamento, já foi possível notar um resultado incrível: redução significativa do percentual de gordura, além de ganho de definição e maior consciência corporal.',
-            alt: 'wls-slid-3'
-        },
-    ]
-
-    return (
-        <section className={styles.Results} id='results'>
-            <h1 className={styles.titleResults}>Resultados</h1>
-            <article className={styles.contentResult}>
-                <Swiper
-                    modules={[Navigation, Pagination, Autoplay]}
-                    spaceBetween={24}
-                    slidesPerView={1}
-                    loop={true}
-                    autoplay={{ delay: 3000, disableOnInteraction: false }}
-                    className={styles.containerSlider}
-                >
-                    {dt_result.map((item) => (
-                        <SwiperSlide key={item.id} className={styles.Slider}>
-                            <div className={styles.divisionContent}>
-                                <div
-                                    className={styles.contentLeft}
-                                    data-aos="fade-left"
-                                    data-aos-delay={100}
-                                >
-                                    <Image
-                                        width={300}
-                                        height={300}
-                                        src={item.image}
-                                        className={styles.imageSlide}
-                                    />
-                                </div>
-                                <div
-                                    className={styles.contentRight}
-                                    data-aos="fade-right"
-                                    data-aos-delay={100}
-                                >
-                                    <h1 className={styles.titleSlide}>{item.title}</h1>
-                                    <p className={styles.descriptionSlide}>{item.description}</p>
-                                    <a href='files/teamlare.pdf' download className={styles.linkSlide}>Baixar PDF</a>
-                                </div>
-                            </div>
-                        </SwiperSlide>
-                    ))}
-                </Swiper>
-            </article>
-        </section>
-    )
+  const [swiper, setSwiper] = useState(null);
+  const [index, setIndex] = useState(0);
+  return <section className={s.section} id="results"><div className={s.wrap}><p className={s.eyebrow}>Histórias de evolução</p><h2>Resultados de quem <span className={s.accent}>escolheu evoluir.</span></h2><p className={s.copy}>Conheça experiências de alunos da Team Lare.</p><div className={s.slider}><Swiper modules={[A11y]} onSwiper={setSwiper} onSlideChange={(instance) => setIndex(instance.realIndex)} spaceBetween={20} slidesPerView={1} a11y={{enabled:true}}>{results.map(item => <SwiperSlide key={item.name}><article className={s.result}><div className={s.resultPhoto}><Image src={item.image} alt={"Registro de evolução de " + item.name} width={600} height={600} sizes="(max-width: 720px) 100vw, 45vw" /></div><div><p className={s.eyebrow}>{item.time} de acompanhamento</p><h3>{item.name}</h3><p className={s.copy}>{item.text}</p></div></article></SwiperSlide>)}</Swiper></div><div className={s.controls}><button aria-label="Resultado anterior" disabled={index===0} onClick={()=>swiper?.slidePrev()}><FiArrowLeft aria-hidden="true" /></button><span aria-live="polite">{index+1} / {results.length}</span><button aria-label="Próximo resultado" disabled={index===results.length-1} onClick={()=>swiper?.slideNext()}><FiArrowRight aria-hidden="true" /></button></div><p className={s.disclaimer}>Resultados individuais variam. Não há garantia de resultados iguais para todas as pessoas.</p></div></section>;
 }
